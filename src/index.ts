@@ -1,5 +1,7 @@
 import { Edge } from "edge.js";
 import index from "./index.html";
+import { $ } from "bun";
+import { chromium } from "playwright";
 const edge = Edge.create();
 edge.mount(new URL(process.cwd() + "/views", import.meta.url));
 const server = Bun.serve({
@@ -16,4 +18,30 @@ const server = Bun.serve({
     },
   },
 });
+
+let browser = null;
+try {
+  browser = await chromium.launch({
+    headless: false,
+  });
+} catch {
+  await $`bunx playwright install chromium`;
+  browser = await chromium.launch({
+    headless: false,
+  });
+} finally {
+  const contex = await browser.newContext();
+  const page = await contex.newPage();
+  page.goto(server.url.href);
+  page.on("close", () => {
+    browser.close();
+  });
+  browser?.addListener("disconnected", (browser) => {
+    console.log("browser was closed");
+    server.stop(true);
+    server.unref();
+    process.exit();
+  });
+}
+
 console.log(`Server running at ${server.url}`);
