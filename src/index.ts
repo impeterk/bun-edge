@@ -2,8 +2,10 @@ import { Edge } from "edge.js";
 import index from "./index.html";
 import { $ } from "bun";
 import { chromium } from "playwright";
+import path from "node:path";
 const edge = Edge.create();
-edge.mount(new URL(process.cwd() + "/views", import.meta.url));
+const mountPath = path.join(process.cwd(), "views");
+edge.mount(mountPath);
 const server = Bun.serve({
   routes: {
     "/": index,
