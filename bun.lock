@@ -5,14 +5,14 @@
     "": {
       "name": "bun-edge",
       "dependencies": {
-        "edge.js": "latest",
-        "mjml": "latest",
+        "edge.js": "^6.4.0",
+        "mjml": "^4.18.0",
       },
       "devDependencies": {
-        "@types/bun": "latest",
+        "@types/bun": "^1.3.8",
       },
       "peerDependencies": {
-        "typescript": "latest",
+        "typescript": "^5.9.3",
       },
     },
   },

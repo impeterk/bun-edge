@@ -1,7 +1,9 @@
 import { Edge } from "edge.js";
 import index from "./index.html";
+import path from "node:path";
 const edge = Edge.create();
-edge.mount(new URL(process.cwd() + "/views", import.meta.url));
+const mountPath = path.join(process.cwd(), "views");
+edge.mount(mountPath);
 const server = Bun.serve({
   routes: {
     "/": index,
@@ -16,4 +18,4 @@ const server = Bun.serve({
     },
   },
 });
-console.log(`Server running at ${server.url}`);
+// console.log(`Server running at ${server.url}`);
